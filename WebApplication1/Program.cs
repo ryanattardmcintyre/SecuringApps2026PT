@@ -22,6 +22,8 @@ builder.Services.AddDefaultIdentity<CustomUser>
         options.Password.RequireUppercase = true;
         options.Password.RequireNonAlphanumeric = true;
 
+       options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(1000);
 
         })
     .AddEntityFrameworkStores<ApplicationDbContext>();
